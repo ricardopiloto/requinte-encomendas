@@ -1,0 +1,19 @@
+name: Uptime Check
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verifica disponibilidade da aplicação
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 https://requinte-encomendas.1nodado.com.br)
+          echo "Status HTTP recebido: $STATUS"
+          if [ "$STATUS" -ne 200 ]; then
+            echo "Aplicacao fora do ar ou retornando erro (HTTP $STATUS)"
+            exit 1
+          fi
