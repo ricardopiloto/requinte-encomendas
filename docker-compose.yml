@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    environment:
+      SQLITE_PATH: /data/db.sqlite3
+    volumes:
+      - sqlite_data:/data
+      - staticfiles_data:/app/staticfiles
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py collectstatic --noinput &&
+             gunicorn requinte.wsgi:application --bind 0.0.0.0:8000"
+
+volumes:
+  sqlite_data:
+  staticfiles_data:
