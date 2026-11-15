@@ -27,6 +27,12 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-!&*w2bjvqws)($meyfwo@
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = [h for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h]
+if 'requinte-encomendas.1nodado.com.br' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('requinte-encomendas.1nodado.com.br')
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://requinte-encomendas.1nodado.com.br',
+]
 
 
 # Application definition
